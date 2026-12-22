@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pre-create the status subtree so the bridge can write properties via telnet. -->
+<PropertyList>
+  <addons>
+    <live-traffic>
+      <enabled type="bool">false</enabled>
+      <connected type="bool">false</connected>
+      <status type="string">Waiting for bridge...</status>
+      <source type="string">not running</source>
+      <aircraft-count type="int">0</aircraft-count>
+      <last-update type="string">--:--:--</last-update>
+      <last-error type="string"></last-error>
+      <user-latitude-deg type="double">0.0</user-latitude-deg>
+      <user-longitude-deg type="double">0.0</user-longitude-deg>
+    </live-traffic>
+  </addons>
+</PropertyList>

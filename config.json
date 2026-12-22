@@ -1,0 +1,21 @@
+{
+  "source": "adsb_lol",
+  "radius_nm": 15,
+  "max_aircraft": 20,
+  "poll_interval_sec": 5.0,
+  "send_hz": 1.0,
+  "max_age_sec": 45.0,
+  "include_ground": false,
+  "fg_host": "127.0.0.1",
+  "telnet_port": 5503,
+  "mp_port": 5000,
+  "fg_data_dir": "",
+  "aircraft_dirs": [],
+  "model_map_file": "models.json",
+  "local_adsb_url": "http://127.0.0.1:8080/data/aircraft.json",
+  "opensky_client_id": "",
+  "opensky_client_secret": "",
+  "user_agent": "FG-LiveTraffic-Injector/0.1",
+  "http_timeout_sec": 8.0,
+  "log_level": "INFO"
+}

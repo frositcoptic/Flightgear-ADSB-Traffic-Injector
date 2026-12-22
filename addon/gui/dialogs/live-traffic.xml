@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <name>live-traffic-status</name>
+  <modal>false</modal>
+  <layout>vbox</layout>
+  <resizable>false</resizable>
+  <default-padding>6</default-padding>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>1</default-padding>
+    <text>
+      <label>Live ADS-B Traffic</label>
+    </text>
+    <empty>
+      <stretch>true</stretch>
+    </empty>
+    <button>
+      <legend>X</legend>
+      <key>Esc</key>
+      <pref-width>20</pref-width>
+      <pref-height>20</pref-height>
+      <binding>
+        <command>dialog-close</command>
+      </binding>
+    </button>
+  </group>
+
+  <hrule/>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>4</default-padding>
+    <text>
+      <label>Bridge:</label>
+    </text>
+    <text>
+      <live>true</live>
+      <label>Waiting for bridge...</label>
+      <property>/addons/live-traffic/status</property>
+    </text>
+  </group>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>4</default-padding>
+    <text>
+      <label>Source:</label>
+    </text>
+    <text>
+      <live>true</live>
+      <label>not running</label>
+      <property>/addons/live-traffic/source</property>
+    </text>
+  </group>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>4</default-padding>
+    <text>
+      <label>Injected aircraft:</label>
+    </text>
+    <text>
+      <live>true</live>
+      <label>0</label>
+      <property>/addons/live-traffic/aircraft-count</property>
+      <format>%.0f</format>
+    </text>
+  </group>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>4</default-padding>
+    <text>
+      <label>Last ADS-B update:</label>
+    </text>
+    <text>
+      <live>true</live>
+      <label>--:--:--</label>
+      <property>/addons/live-traffic/last-update</property>
+    </text>
+  </group>
+
+  <group>
+    <layout>hbox</layout>
+    <default-padding>4</default-padding>
+    <text>
+      <label>Last error:</label>
+    </text>
+    <text>
+      <live>true</live>
+      <label></label>
+      <property>/addons/live-traffic/last-error</property>
+    </text>
+  </group>
+
+  <hrule/>
+
+  <text>
+    <label>Run run_bridge.bat alongside FlightGear. Status updates every 2 seconds.</label>
+  </text>
+
+  <group>
+    <layout>hbox</layout>
+    <button>
+      <legend>Close</legend>
+      <key>Esc</key>
+      <binding>
+        <command>dialog-close</command>
+      </binding>
+    </button>
+  </group>
+</PropertyList>

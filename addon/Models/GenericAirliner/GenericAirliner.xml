@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- Last-resort multiplayer visual model when no ICAO-specific model is found. -->
+<PropertyList>
+  <path>/AI/Aircraft/A320/Models/A320.ac</path>
+  <offsets>
+    <z-m>3.5</z-m>
+  </offsets>
+</PropertyList>

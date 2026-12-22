@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PropertyList>
+  <meta>
+    <file-type type="string">FlightGear add-on metadata</file-type>
+    <format-version type="int">1</format-version>
+  </meta>
+
+  <addon>
+    <identifier type="string">org.flightgear.addons.livetraffic</identifier>
+    <name type="string">Live ADS-B Traffic</name>
+    <version type="string">0.1.0</version>
+
+    <authors>
+      <author>
+        <name type="string">FlightGear Live Traffic contributors</name>
+      </author>
+    </authors>
+
+    <short-description type="string">
+      Show real-world ADS-B air traffic in FlightGear via the local multiplayer bridge.
+    </short-description>
+
+    <long-description type="string">
+      Provides the in-sim status window and property tree for the companion Python bridge.
+      The bridge reads live ADS-B aircraft from a free community feed (adsb.lol by default)
+      and injects them into FlightGear over local multiplayer UDP so real air traffic
+      appears around your aircraft.
+    </long-description>
+
+    <license>
+      <designation type="string">MIT License</designation>
+    </license>
+
+    <min-FG-version type="string">2024.1.0</min-FG-version>
+    <max-FG-version type="string">none</max-FG-version>
+
+    <tags>
+      <tag type="string">multiplayer</tag>
+      <tag type="string">traffic</tag>
+      <tag type="string">ads-b</tag>
+    </tags>
+  </addon>
+</PropertyList>
