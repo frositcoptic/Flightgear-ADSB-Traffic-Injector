@@ -33,11 +33,49 @@ Live ADS-B feed --> Python bridge --(local MP UDP :5000)--> FlightGear
 **To stop:** open Task Manager and end `LiveTrafficBridge.exe`.
 
 **Notes / troubleshooting (quick):**
-- Windows SmartScreen may warn because the app is unsigned — click **More info → Run anyway**.
+- Windows SmartScreen may warn because the app is unsigned - click **More info -> Run anyway**.
 - Needs an internet connection (for live ADS-B data).
 - Defaults are conservative: 15 NM radius / 20 aircraft. Edit `config.json` to change.
 - Logs are written to `bridge.log` next to the exe.
 - If you see no traffic, make sure you started FlightGear with the launch options above and that your aircraft is loaded.
+
+## Easiest way to use (macOS / Linux)
+
+macOS and Linux use the same bridge (it's pure Python, no compile needed). You just need **Python 3** installed (most Linux distros have it; on macOS install from python.org or `brew install python`).
+
+1. **Download** `FlightGear-Live-Traffic-source.zip` (or `.tar.gz`) from the [Releases](https://github.com/frositcoptic/Flightgear-ADSB-Traffic-Injector/releases/latest) page and unzip it somewhere (e.g. your Desktop).
+2. **Add FlightGear launch options.** In the FlightGear launcher go to **Settings -> Additional Settings** and paste this (change the path to where you unzipped it):
+
+   ```text
+   --addon="/full/path/to/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
+   ```
+
+   Example (Linux):
+   ```text
+   --addon="/home/you/Desktop/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
+   ```
+
+   Example (macOS):
+   ```text
+   --addon="/Users/you/Desktop/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
+   ```
+
+3. **Start FlightGear** and load your aircraft as normal.
+4. **Start the bridge:**
+   - **macOS (easy):** double-click `Start Live Traffic Bridge.command`. (If macOS blocks it, right-click -> Open once, or run `chmod +x "Start Live Traffic Bridge.command" run_bridge.sh` in Terminal first.)
+   - **Linux / Terminal:**
+     ```bash
+     cd /path/to/FlightGear-Live-Traffic
+     chmod +x run_bridge.sh "Start Live Traffic Bridge.sh"
+     ./run_bridge.sh
+     ```
+5. **Check it's working.** In FlightGear open **Live Traffic -> ADS-B Traffic Status**. Real nearby aircraft should appear around you.
+
+**To stop:** press `Ctrl+C` in the terminal running the bridge (or close that terminal).
+
+**Notes:**
+- Needs an internet connection (for live ADS-B data).
+- Defaults are conservative: 15 NM radius / 20 aircraft. Edit `config.json` to change.
 
 ## Run from source (Python / developers)
 
