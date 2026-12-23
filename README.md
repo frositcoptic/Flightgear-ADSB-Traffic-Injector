@@ -10,10 +10,24 @@ Live ADS-B feed --> Python bridge --(local MP UDP :5000)--> FlightGear
    adsb.lol / OpenSky / local readsb
 ```
 
-## Easiest way to use (Windows, no Python)
+## Download the right file for your computer
 
-1. **Download** `LiveTrafficBridge.zip` from the [Releases](https://github.com/frositcoptic/Flightgear-ADSB-Traffic-Injector/releases) page and unzip it somewhere (e.g. your Desktop).
-2. **Add FlightGear launch options.** In the FlightGear launcher go to **Settings → Additional Settings** and paste this (change the path to where you unzipped it):
+Go to [Releases](https://github.com/frositcoptic/Flightgear-ADSB-Traffic-Injector/releases/latest) and pick **only** the file for your OS:
+
+| Your computer | Download | Needs Python 3? |
+| --- | --- | --- |
+| **Windows** | `LiveTrafficBridge-Windows.zip` | No (ready-to-run `.exe`) |
+| **Linux** | `LiveTrafficBridge-Linux.tar.gz` (or `LiveTrafficBridge-Linux.zip`) | Yes (usually pre-installed) |
+| **macOS** | `LiveTrafficBridge-macOS.zip` | Yes (one-time install) |
+
+Need the raw source instead? Use the green **Code -> Download ZIP** button on the repo page.
+
+---
+
+## Windows (easiest, no Python)
+
+1. Download `LiveTrafficBridge-Windows.zip` from Releases and unzip it (e.g. to your Desktop).
+2. In the FlightGear launcher go to **Settings -> Additional Settings** and paste this (edit the path to match where you unzipped):
 
    ```text
    --addon="C:\PATH\TO\LiveTrafficBridge\addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
@@ -24,65 +38,76 @@ Live ADS-B feed --> Python bridge --(local MP UDP :5000)--> FlightGear
    --addon="C:\Users\YOU\Desktop\LiveTrafficBridge\addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
    ```
 
-3. **Start FlightGear** and load your aircraft as normal.
-4. **Start the bridge.** Double-click `Start Live Traffic Bridge.bat` in the unzipped folder.
-   - No window will appear (it runs in the background). This is normal.
-   - No Python install needed.
-5. **Check it’s working.** In FlightGear open **Live Traffic → ADS-B Traffic Status**. Real nearby aircraft should appear around you.
+3. Start FlightGear and load your aircraft.
+4. Double-click `Start Live Traffic Bridge.bat` in the unzipped folder (no window appears - normal).
+5. In FlightGear open **Live Traffic -> ADS-B Traffic Status**. Real nearby aircraft should appear around you.
 
-**To stop:** open Task Manager and end `LiveTrafficBridge.exe`.
-
-**Notes / troubleshooting (quick):**
-- Windows SmartScreen may warn because the app is unsigned - click **More info -> Run anyway**.
-- Needs an internet connection (for live ADS-B data).
-- Defaults are conservative: 15 NM radius / 20 aircraft. Edit `config.json` to change.
-- Logs are written to `bridge.log` next to the exe.
-- If you see no traffic, make sure you started FlightGear with the launch options above and that your aircraft is loaded.
-
-## Easiest way to use (macOS / Linux)
-
-macOS and Linux use the same bridge (it's pure Python, no compile needed). You just need **Python 3** installed (most Linux distros have it; on macOS install from python.org or `brew install python`).
-
-1. **Download** `FlightGear-Live-Traffic-source.zip` (or `.tar.gz`) from the [Releases](https://github.com/frositcoptic/Flightgear-ADSB-Traffic-Injector/releases/latest) page and unzip it somewhere (e.g. your Desktop).
-2. **Add FlightGear launch options.** In the FlightGear launcher go to **Settings -> Additional Settings** and paste this (change the path to where you unzipped it):
-
-   ```text
-   --addon="/full/path/to/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
-   ```
-
-   Example (Linux):
-   ```text
-   --addon="/home/you/Desktop/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
-   ```
-
-   Example (macOS):
-   ```text
-   --addon="/Users/you/Desktop/FlightGear-Live-Traffic/addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
-   ```
-
-3. **Start FlightGear** and load your aircraft as normal.
-4. **Start the bridge:**
-   - **macOS (easy):** double-click `Start Live Traffic Bridge.command`. (If macOS blocks it, right-click -> Open once, or run `chmod +x "Start Live Traffic Bridge.command" run_bridge.sh` in Terminal first.)
-   - **Linux / Terminal:**
-     ```bash
-     cd /path/to/FlightGear-Live-Traffic
-     chmod +x run_bridge.sh "Start Live Traffic Bridge.sh"
-     ./run_bridge.sh
-     ```
-5. **Check it's working.** In FlightGear open **Live Traffic -> ADS-B Traffic Status**. Real nearby aircraft should appear around you.
-
-**To stop:** press `Ctrl+C` in the terminal running the bridge (or close that terminal).
+**To stop:** Task Manager -> end `LiveTrafficBridge.exe`.
 
 **Notes:**
-- Needs an internet connection (for live ADS-B data).
-- Defaults are conservative: 15 NM radius / 20 aircraft. Edit `config.json` to change.
+- Windows SmartScreen may warn (unsigned app): **More info -> Run anyway**.
+- Needs internet. Defaults: 15 NM / 20 aircraft. Change in `config.json`. Logs: `bridge.log`.
+
+---
+
+## Linux (one-command installer)
+
+**You do not need to edit FlightGear launch options** - the installer does it for you.
+
+1. Make sure Python 3 is installed (`python3 --version`; on Debian/Ubuntu: `sudo apt install python3`).
+2. Download `LiveTrafficBridge-Linux.tar.gz` (or `.zip`) from Releases and extract it.
+3. In the extracted folder, run once:
+
+   ```bash
+   ./install.sh
+   ```
+
+4. Every time you want to fly with live traffic, run:
+
+   ```bash
+   ~/.local/bin/flightgear-live-traffic
+   ```
+
+   (Also available as **FlightGear (Live ADS-B Traffic)** in your app menu.)
+
+5. Wait for your aircraft to load, then in FlightGear open **Live Traffic -> ADS-B Traffic Status**.
+
+**Notes:**
+- The installer puts the in-sim addon into FlightGear's addon folder and creates the launcher automatically.
+- Quitting FlightGear stops the bridge too.
+- Config: `~/flightgear-live-traffic/config.json`. Logs: `~/flightgear-live-traffic/bridge.log`.
+- If `~/.local/bin` is not on your PATH, run the full command above or add `export PATH="$HOME/.local/bin:$PATH"` to your `~/.bashrc`.
+
+---
+
+## macOS (one-command installer)
+
+**You do not need to edit FlightGear launch options** - the installer does it for you.
+
+1. Install Python 3 if needed (from [python.org](https://www.python.org/downloads/) or `brew install python3`).
+2. Download `LiveTrafficBridge-macOS.zip` from Releases and unzip it.
+3. Double-click `Install.command` in the unzipped folder (if macOS blocks it, right-click -> **Open** once).
+4. Every time you want to fly, double-click:
+
+   ```text
+   ~/Applications/Start FlightGear Live Traffic.command
+   ```
+
+5. Wait for your aircraft to load, then in FlightGear open **Live Traffic -> ADS-B Traffic Status**.
+
+**Notes:**
+- The installer puts the in-sim addon into FlightGear's addon folder and creates the launcher automatically.
+- Quitting FlightGear stops the bridge too.
+- Config: `~/flightgear-live-traffic/config.json`. Logs: `~/flightgear-live-traffic/bridge.log`.
+
+---
 
 ## Run from source (Python / developers)
 
 ### Requirements
 
 - **FlightGear 2024.1.x** (tested against 2024.1 on Windows; also works on Linux/macOS)
-- **Python 3.10+** (standard library only — no `pip install` needed)
+- **Python 3.10+** (standard library only - no `pip install` needed)
 - Internet access for the ADS-B feed (or a local readsb/dump1090 receiver)
 
 ### Quick start
@@ -107,13 +132,15 @@ macOS and Linux use the same bridge (it's pure Python, no compile needed). You j
    run_bridge.bat
    ```
 
+   (On Linux/macOS: `./run_bridge.sh`)
+
    Or with options:
 
    ```bat
    python -m bridge.main --source adsb_lol --radius 80 --max-aircraft 100
    ```
 
-3. In FlightGear, open **Live Traffic → ADS-B Traffic Status** to see the bridge status, active source, injected aircraft count and last update time.
+3. In FlightGear, open **Live Traffic -> ADS-B Traffic Status** to see the bridge status, active source, injected aircraft count and last update time.
 
 ## How it works
 
