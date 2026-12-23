@@ -26,27 +26,19 @@ Need the raw source instead? Use the green **Code -> Download ZIP** button on th
 
 ## Windows (easiest, no Python)
 
+**You do not need to edit FlightGear launch options** - the launcher does it for you.
+
 1. Download `LiveTrafficBridge-Windows.zip` from Releases and unzip it (e.g. to your Desktop).
-2. In the FlightGear launcher go to **Settings -> Additional Settings** and paste this (edit the path to match where you unzipped):
+2. Double-click `Start FlightGear Live Traffic.bat` in the unzipped folder.
+   - It starts the bridge and FlightGear together with the right settings.
+   - Windows SmartScreen may warn (unsigned app): **More info -> Run anyway**.
+3. Wait for your aircraft to load, then in FlightGear open **Live Traffic -> ADS-B Traffic Status**. Real nearby aircraft should appear around you.
 
-   ```text
-   --addon="C:\PATH\TO\LiveTrafficBridge\addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
-   ```
-
-   Example:
-   ```text
-   --addon="C:\Users\YOU\Desktop\LiveTrafficBridge\addon" --multiplay=in,10,127.0.0.1,5000 --telnet=socket,bi,60,127.0.0.1,5503,tcp
-   ```
-
-3. Start FlightGear and load your aircraft.
-4. Double-click `Start Live Traffic Bridge.bat` in the unzipped folder (no window appears - normal).
-5. In FlightGear open **Live Traffic -> ADS-B Traffic Status**. Real nearby aircraft should appear around you.
-
-**To stop:** Task Manager -> end `LiveTrafficBridge.exe`.
+**To stop:** quit FlightGear (the bridge stops with it).
 
 **Notes:**
-- Windows SmartScreen may warn (unsigned app): **More info -> Run anyway**.
 - Needs internet. Defaults: 15 NM / 20 aircraft. Change in `config.json`. Logs: `bridge.log`.
+- If FlightGear isn't found automatically, start FlightGear manually with the options shown in "Run from source" below, then double-click `Start Live Traffic Bridge.bat`.
 
 ---
 

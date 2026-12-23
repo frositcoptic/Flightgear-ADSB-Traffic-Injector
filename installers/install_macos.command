@@ -39,8 +39,8 @@ echo "[1/3] In-sim addon installed to:"
 echo "      $ADDON_DIR/flightgear-live-traffic"
 
 # 2) Install the bridge and config in a visible folder.
-mkdir -p "$APP_DIR"
-cp -R "$HERE/bridge" "$APP_DIR/"
+mkdir -p "$APP_DIR/bridge"
+cp -R "$HERE/bridge/." "$APP_DIR/bridge/"
 for f in config.json models.json run_bridge.sh README.md LICENSE; do
   if [ -f "$HERE/$f" ]; then
     cp "$HERE/$f" "$APP_DIR/"
